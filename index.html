@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MOTORFAB — Engine Builder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-icon">⚙</span>
+    <div>
+      <div class="logo-title">MOTORFAB</div>
+      <div class="logo-sub">Engine Build System v2.0</div>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="stat-pill" id="stat-parts">0 Parts Selected</div>
+    <div class="stat-pill accent" id="stat-total">$0.00</div>
+  </div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<main>
+
+  <!-- LEFT: ENGINE SELECTOR + BUILD SUMMARY -->
+  <aside class="sidebar">
+
+    <section class="panel">
+      <div class="panel-label">01 / SELECT ENGINE</div>
+      <div class="engine-grid" id="engineGrid"></div>
+    </section>
+
+    <section class="panel" id="buildSummaryPanel">
+      <div class="panel-label">02 / BUILD SUMMARY</div>
+      <div id="buildSummary" class="build-summary-empty">No parts added yet.</div>
+      <div class="build-total-row">
+        <span>TOTAL</span>
+        <span id="buildTotal">$0.00</span>
+      </div>
+      <button class="btn-clear" id="clearBuild">CLEAR BUILD</button>
+    </section>
+
+    <section class="panel" id="warningsPanel" style="display:none">
+      <div class="panel-label warn-label">⚠ BUILD WARNINGS</div>
+      <div id="warningsList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-label">03 / POWER ESTIMATE</div>
+      <div class="hp-meter">
+        <div class="hp-bar-track">
+          <div class="hp-bar-fill" id="hpBar"></div>
+        </div>
+        <div class="hp-label"><span id="hpValue">0</span> <span class="hp-unit">Est. HP Gain</span></div>
+      </div>
+    </section>
+
+  </aside>
+
+  <!-- RIGHT: PARTS CATALOG -->
+  <div class="catalog">
+    <div class="catalog-header">
+      <div class="panel-label">04 / PARTS CATALOG</div>
+      <div class="filter-row">
+        <button class="filter-btn active" data-filter="all">ALL</button>
+        <button class="filter-btn" data-filter="camshaft">CAMS</button>
+        <button class="filter-btn" data-filter="pistons">PISTONS</button>
+        <button class="filter-btn" data-filter="heads">HEADS</button>
+        <button class="filter-btn" data-filter="intake">INTAKE</button>
+        <button class="filter-btn" data-filter="forced">FORCED AIR</button>
+        <button class="filter-btn" data-filter="exhaust">EXHAUST</button>
+        <button class="filter-btn" data-filter="fuel">FUEL</button>
+      </div>
+    </div>
+    <div class="parts-grid" id="partsGrid"></div>
+  </div>
+
+</main>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
